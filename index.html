@@ -1,0 +1,497 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090916">
+<meta name="description" content="Diversão sem limites! Encontre brinquedos, games, acessórios e novidades na nossa loja.">
+<title>PLAYZONE | Loja de Diversão</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#090916;
+  --card:#15152a;
+  --purple:#8b5cf6;
+  --pink:#ec4899;
+  --cyan:#22d3ee;
+  --white:#fff;
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  background:var(--bg);
+  color:white;
+  font-family:Poppins,sans-serif;
+}
+a {text-decoration:none;color:inherit}
+button,input {font:inherit}
+button {cursor:pointer}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:#090916ed;
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #ffffff15;
+}
+.nav {
+  max-width:1200px;
+  margin:auto;
+  padding:18px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.logo {
+  font-family:Orbitron,sans-serif;
+  font-size:25px;
+  font-weight:800;
+  color:var(--cyan);
+}
+.logo span {color:var(--pink)}
+.menu {
+  display:flex;
+  gap:25px;
+  align-items:center;
+}
+.menu a {font-size:13px;color:#ddd}
+.menu a:hover {color:var(--cyan)}
+.cart {
+  background:linear-gradient(90deg,var(--purple),var(--pink));
+  border:0;
+  color:white;
+  padding:11px 17px;
+  border-radius:30px;
+}
+#count {
+  background:white;
+  color:#111;
+  border-radius:50%;
+  padding:2px 7px;
+  margin-left:5px;
+}
+.hero {
+  min-height:570px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:30px;
+  padding:70px max(calc((100% - 1150px)/2),6%);
+  background:
+    radial-gradient(circle at 80% 40%,#7425aa55,transparent 40%),
+    radial-gradient(circle at 10% 20%,#0e749055,transparent 35%),
+    var(--bg);
+}
+.hero-content {max-width:570px}
+.tag {
+  color:var(--cyan);
+  letter-spacing:3px;
+  font-size:12px;
+}
+.hero h1 {
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(35px,5vw,65px);
+  line-height:1.15;
+  margin:20px 0;
+}
+.hero h1 span {
+  color:var(--pink);
+  text-shadow:0 0 25px #ec489966;
+}
+.hero p {color:#aaa;line-height:1.8}
+.btn {
+  display:inline-block;
+  margin-top:25px;
+  padding:14px 25px;
+  border-radius:30px;
+  color:white;
+  font-weight:600;
+  background:linear-gradient(90deg,var(--purple),var(--pink));
+  border:0;
+  transition:.3s;
+}
+.btn:hover {transform:translateY(-4px);box-shadow:0 8px 30px #8b5cf666}
+.hero-art {
+  font-size:clamp(120px,20vw,240px);
+  filter:drop-shadow(0 0 35px #8b5cf6);
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float {
+  50% {transform:translateY(-18px) rotate(5deg)}
+}
+section {
+  max-width:1200px;
+  margin:auto;
+  padding:65px 24px;
+}
+.section-title {
+  font-family:Orbitron,sans-serif;
+  font-size:27px;
+  margin-bottom:12px;
+}
+.subtitle {color:#999;margin-bottom:30px}
+.categories {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+.category {
+  background:var(--card);
+  border:1px solid #ffffff12;
+  padding:25px 12px;
+  text-align:center;
+  border-radius:16px;
+  transition:.3s;
+}
+.category:hover {
+  transform:translateY(-6px);
+  border-color:var(--cyan);
+}
+.category .emoji {font-size:42px}
+.category h3 {margin-top:10px;font-size:15px}
+.search-area {
+  display:flex;
+  gap:12px;
+  margin-bottom:25px;
+}
+.search-area input {
+  width:100%;
+  padding:14px 18px;
+  border:1px solid #33334e;
+  background:var(--card);
+  color:white;
+  border-radius:12px;
+  outline:none;
+}
+.search-area input:focus {border-color:var(--cyan)}
+.products {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+.product {
+  background:var(--card);
+  border:1px solid #ffffff12;
+  border-radius:17px;
+  overflow:hidden;
+  transition:.3s;
+}
+.product:hover {
+  transform:translateY(-7px);
+  border-color:var(--purple);
+  box-shadow:0 10px 35px #8b5cf622;
+}
+.product-img {
+  height:180px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:85px;
+  background:linear-gradient(135deg,#242044,#111827);
+}
+.product-info {padding:17px}
+.product-info small {color:var(--cyan)}
+.product-info h3 {font-size:16px;margin:8px 0}
+.price {font-size:20px;font-weight:700;color:var(--pink)}
+.old-price {font-size:12px;color:#777;text-decoration:line-through}
+.add {
+  width:100%;
+  padding:11px;
+  margin-top:13px;
+  border:0;
+  border-radius:9px;
+  background:linear-gradient(90deg,var(--purple),var(--pink));
+  color:white;
+}
+.promo {
+  max-width:1150px;
+  margin:20px auto;
+  padding:45px 25px;
+  border-radius:22px;
+  text-align:center;
+  background:linear-gradient(120deg,#5824a0,#bd277d,#087eaa);
+}
+.promo h2 {
+  font-family:Orbitron,sans-serif;
+  font-size:clamp(25px,4vw,38px);
+}
+.promo p {margin-top:12px}
+.benefits {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.benefit {
+  padding:25px;
+  border-radius:15px;
+  background:var(--card);
+  text-align:center;
+}
+.benefit div {font-size:35px}
+.benefit h3 {margin:10px}
+.benefit p {font-size:13px;color:#aaa}
+footer {
+  background:#05050d;
+  border-top:1px solid #ffffff15;
+  padding:45px 24px;
+  text-align:center;
+  color:#999;
+}
+footer strong {color:var(--cyan)}
+footer p {margin-top:12px;font-size:13px}
+.cart-panel {
+  position:fixed;
+  right:-400px;
+  top:0;
+  width:min(380px,100%);
+  height:100%;
+  background:#15152a;
+  z-index:200;
+  padding:25px;
+  transition:.3s;
+  overflow:auto;
+  box-shadow:-10px 0 40px #0008;
+}
+.cart-panel.open {right:0}
+.cart-head {
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:25px;
+}
+.close {
+  background:none;
+  color:white;
+  border:0;
+  font-size:25px;
+}
+.cart-item {
+  padding:12px 0;
+  border-bottom:1px solid #ffffff20;
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:13px;
+}
+.cart-item button {
+  background:none;color:#fb7185;border:0;
+}
+.total {font-size:20px;margin-top:25px}
+.checkout {
+  width:100%;
+  margin-top:20px;
+  padding:14px;
+  border:0;
+  border-radius:10px;
+  color:white;
+  background:#16a34a;
+}
+.empty {color:#999;text-align:center;margin-top:35px}
+@media(max-width:850px) {
+  .products {grid-template-columns:repeat(2,1fr)}
+  .categories {grid-template-columns:repeat(2,1fr)}
+  .hero {text-align:center;flex-direction:column}
+  .benefits {grid-template-columns:1fr}
+  .menu {gap:12px}
+}
+@media(max-width:550px) {
+  .menu a {display:none}
+  .logo {font-size:20px}
+  .hero {min-height:480px}
+  section {padding:45px 17px}
+  .products {gap:12px}
+  .product-img {height:130px;font-size:65px}
+  .product-info {padding:12px}
+  .product-info h3 {font-size:13px}
+  .price {font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="nav">
+    <a class="logo" href="#">PLAY<span>ZONE</span></a>
+    <div class="menu">
+      <a href="#inicio">Início</a>
+      <a href="#categorias">Categorias</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#contato">Contato</a>
+    </div>
+    <button class="cart" onclick="toggleCart()">
+      🛒 Carrinho <span id="count">0</span>
+    </button>
+  </nav>
+</header>
+
+<main>
+<div class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="tag">✦ O UNIVERSO DA DIVERSÃO ✦</div>
+    <h1>A DIVERSÃO<br>COMEÇA <span>AQUI!</span></h1>
+    <p>Descubra um mundo de brinquedos, games, acessórios e experiências incríveis. Seu próximo momento de diversão está a um clique!</p>
+    <a href="#produtos" class="btn">EXPLORAR LOJA ↗</a>
+  </div>
+  <div class="hero-art">🎮</div>
+</div>
+
+<section id="categorias">
+  <h2 class="section-title">NOSSAS CATEGORIAS</h2>
+  <p class="subtitle">Encontre sua próxima diversão.</p>
+  <div class="categories">
+    <a class="category" href="#produtos"><div class="emoji">🎮</div><h3>Games</h3></a>
+    <a class="category" href="#produtos"><div class="emoji">🧸</div><h3>Brinquedos</h3></a>
+    <a class="category" href="#produtos"><div class="emoji">🎧</div><h3>Acessórios</h3></a>
+    <a class="category" href="#produtos"><div class="emoji">🎲</div><h3>Jogos</h3></a>
+  </div>
+</section>
+
+<div class="promo">
+  <h2>🚀 DIVERSÃO SEM LIMITES!</h2>
+  <p>Novidades, produtos incríveis e ofertas especiais esperando por você.</p>
+  <a href="#produtos" class="btn">VER OFERTAS</a>
+</div>
+
+<section id="produtos">
+  <h2 class="section-title">PRODUTOS EM DESTAQUE</h2>
+  <p class="subtitle">Escolha seus favoritos!</p>
+  <div class="search-area">
+    <input id="search" type="search" placeholder="🔎 Pesquisar produtos..." oninput="renderProducts()">
+  </div>
+  <div class="products" id="product-list"></div>
+</section>
+
+<section>
+  <h2 class="section-title">POR QUE ESCOLHER A PLAYZONE?</h2>
+  <p class="subtitle">Uma experiência de compra especial.</p>
+  <div class="benefits">
+    <div class="benefit">
+      <div>🚚</div><h3>Entrega</h3>
+      <p>Consulte nossas opções e condições de entrega.</p>
+    </div>
+    <div class="benefit">
+      <div>🔒</div><h3>Segurança</h3>
+      <p>Atendimento transparente e suporte ao cliente.</p>
+    </div>
+    <div class="benefit">
+      <div>💜</div><h3>Qualidade</h3>
+      <p>Produtos selecionados para tornar seus momentos especiais.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contato">
+  <a class="logo" href="#">PLAY<span>ZONE</span></a>
+  <p>O seu universo de diversão e entretenimento.</p>
+  <p>Contato: contato@sualoja.com</p>
+  <p>© 2026 PLAYZONE - Todos os direitos reservados.</p>
+</footer>
+
+<aside class="cart-panel" id="cart-panel">
+  <div class="cart-head">
+    <h2>🛒 Meu Carrinho</h2>
+    <button class="close" onclick="toggleCart()">×</button>
+  </div>
+  <div id="cart-items"></div>
+  <div class="total">Total: <strong id="total">R$ 0,00</strong></div>
+  <button class="checkout" onclick="checkout()">FINALIZAR PEDIDO</button>
+</aside>
+
+<script>
+const products = [
+ {id:1,name:"Controle Gamer",category:"Games",emoji:"🎮",price:129.90},
+ {id:2,name:"Urso de Pelúcia",category:"Brinquedos",emoji:"🧸",price:79.90},
+ {id:3,name:"Fone Bluetooth",category:"Acessórios",emoji:"🎧",price:99.90},
+ {id:4,name:"Jogo de Tabuleiro",category:"Jogos",emoji:"🎲",price:59.90},
+ {id:5,name:"Carrinho Radical",category:"Brinquedos",emoji:"🏎️",price:49.90},
+ {id:6,name:"Caixa de Som",category:"Acessórios",emoji:"🔊",price:149.90},
+ {id:7,name:"Console Portátil",category:"Games",emoji:"🕹️",price:199.90},
+ {id:8,name:"Kit de Mágica",category:"Jogos",emoji:"🎩",price:39.90}
+];
+
+let cart = [];
+
+const money = value => value.toLocaleString("pt-BR",{
+ style:"currency",currency:"BRL"
+});
+
+function renderProducts(){
+ const term = document.getElementById("search").value.toLowerCase();
+ const filtered = products.filter(p =>
+  (p.name+" "+p.category).toLowerCase().includes(term)
+ );
+ document.getElementById("product-list").innerHTML =
+ filtered.length ? filtered.map(p=>`
+ <article class="product">
+  <div class="product-img">${p.emoji}</div>
+  <div class="product-info">
+   <small>${p.category}</small>
+   <h3>${p.name}</h3>
+   <div class="price">${money(p.price)}</div>
+   <button class="add" onclick="addCart(${p.id})">+ ADICIONAR AO CARRINHO</button>
+  </div>
+ </article>
+ `).join("") : "<p>Nenhum produto encontrado.</p>";
+}
+
+function addCart(id){
+ const item = cart.find(p=>p.id===id);
+ if(item) item.quantity++;
+ else cart.push({...products.find(p=>p.id===id),quantity:1});
+ updateCart();
+}
+
+function removeCart(id){
+ cart = cart.filter(p=>p.id!==id);
+ updateCart();
+}
+
+function updateCart(){
+ const quantity = cart.reduce((sum,p)=>sum+p.quantity,0);
+ const total = cart.reduce((sum,p)=>sum+p.price*p.quantity,0);
+
+ document.getElementById("count").textContent = quantity;
+ document.getElementById("total").textContent = money(total);
+
+ document.getElementById("cart-items").innerHTML = cart.length
+ ? cart.map(p=>`
+ <div class="cart-item">
+  <span>${p.emoji} ${p.name} × ${p.quantity}<br>${money(p.price*p.quantity)}</span>
+  <button onclick="removeCart(${p.id})">Remover</button>
+ </div>
+ `).join("")
+ : '<p class="empty">Seu carrinho está vazio!</p>';
+}
+
+function toggleCart(){
+ document.getElementById("cart-panel").classList.toggle("open");
+}
+
+function checkout(){
+ if(!cart.length){
+  alert("Adicione produtos ao carrinho primeiro!");
+  return;
+ }
+
+ const message = "Olá! Quero fazer este pedido:\n\n"+
+ cart.map(p=>`${p.quantity}x ${p.name} - ${money(p.price*p.quantity)}`).join("\n")+
+ "\n\nTotal: "+money(cart.reduce((s,p)=>s+p.price*p.quantity,0));
+
+ // Configure seu WhatsApp comercial com DDI e DDD.
+ const whatsapp = "5599999999999";
+ window.open("https://wa.me/"+whatsapp+"?text="+encodeURIComponent(message),"_blank");
+}
+
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
